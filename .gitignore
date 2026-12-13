@@ -1,0 +1,44 @@
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# ==================== Virtual Environments ====================
+.venv/
+venv/
+env/
+ENV/
+
+# ==================== Secrets (CRITICAL) ====================
+.env
+.env.local
+.env.*.local
+!.env.example
+.streamlit/secrets.toml
+
+# ==================== Research Data / Session Logs ====================
+# Session logs contain user requirements — keep private by default
+data/sessions/*
+!data/sessions/.gitkeep
+
+# ==================== Streamlit ====================
+.streamlit/cache/
+
+# ==================== IDE / Editors ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==================== OS ====================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================== Logs / Temp ====================
+*.log
+*.tmp
