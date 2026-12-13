@@ -39,29 +39,34 @@ The system follows the **Human-AI Synergy** principle: AI agents handle the heav
 ## 🏗️ Architecture
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryTextColor": "#0F172A", "lineColor": "#64748B", "edgeLabelBackground": "#FFFFFF", "fontFamily": "Segoe UI, Arial, sans-serif", "fontSize": "14px"}}}%%
 flowchart TD
-    U([👤 User: High-Level Requirement]) --> RA
+    classDef human  fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#3E2723
+    classDef agent  fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1
+    classDef gate   fill:#FCE4EC,stroke:#C62828,stroke-width:2px,color:#880E4F
+    classDef loop   fill:#F3E5F5,stroke:#6A1B9A,stroke-width:2px,color:#4A148C
+    classDef output fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
 
-    subgraph ORCH [Orchestrator — LangGraph Control Layer]
+    subgraph ORCH ["🧠 Orchestrator — LangGraph Control Layer"]
         direction TB
-        RA[🔍 Requirement Analyst Agent]
-        US[📝 User Story Agent]
-        AC[✅ Acceptance Criteria Agent]
-        QA[🛡️ Quality & Consistency Agent]
-        DOC[📚 Documentation Agent]
+        RA[🔍 Requirement Analyst<br/>Agent]:::agent
+        US[📝 User Story<br/>Agent]:::agent
+        AC[✅ Acceptance Criteria<br/>Agent]:::agent
+        QA{🛡️ Quality & Consistency<br/>Agent}:::gate
+        DOC[📚 Documentation<br/>Agent]:::output
     end
 
-    RA --> US --> AC --> QA
+    U([👤 User<br/>High-Level Requirement]):::human
+    REV[🔁 Revision Loop<br/>max 2 rounds]:::loop
+    HR([👤 Human Review<br/>Approve · Edit · Regenerate · Feedback]):::human
 
-    QA -->|"Ready for documentation"| DOC
-    QA -->|"Needs revision<br/>(revision_count < 2)"| REV[🔁 Revision Loop]
-    REV --> US
+    U --> RA --> US --> AC --> QA
+    QA -->|"✅ Ready for documentation"| DOC
+    QA -->|"⚠️ Needs revision · count < 2"| REV
+    REV -->|"rework stories + ACs"| US
+    DOC --> HR
 
-    DOC --> HR([👤 Human Review<br/>Approve / Edit / Regenerate / Feedback])
-
-    style U fill:#e1f5fe
-    style HR fill:#fff3e0
-    style QA fill:#fce4ec
+    style ORCH fill:#0F172A,stroke:#475569,stroke-width:1.5px,color:#CBD5E1
 ```
 
 ---
